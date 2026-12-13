@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111016">
+<meta name="description" content="PROJECT: KYIV — твоя RPG-система накоплений">
+<link rel="manifest" href="manifest.webmanifest">
+<title>PROJECT: KYIV</title>
+<style>
+:root{color-scheme:dark;--bg:#100f14;--panel:#1a1821;--panel2:#211e2a;--line:#393342;--gold:#d5ae69;--muted:#a49baa;--text:#eee9f0;--red:#c76d78;--green:#8eb99a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#34263b 0%,#15121b 44%,var(--bg) 78%);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+main{width:min(760px,100%);margin:auto;padding:22px 16px 48px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.eyebrow{font-size:11px;letter-spacing:.22em;color:var(--gold)}h1{font-size:clamp(25px,6vw,36px);letter-spacing:.08em;margin:4px 0;font-weight:850}.sub{color:var(--muted);font-size:13px}.sigil{width:48px;height:48px;border:1px solid #6b536c;border-radius:12px;display:grid;place-items:center;color:var(--gold);font-size:25px;background:#211a29}
+.card{background:linear-gradient(145deg,#211e29,#17151d);border:1px solid var(--line);border-radius:16px;padding:18px;margin:13px 0;box-shadow:0 12px 30px #0003}.section-title{font-size:12px;letter-spacing:.15em;color:var(--gold);text-transform:uppercase;margin-bottom:13px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#121118;border:1px solid #302b38;border-radius:12px;padding:13px}.stat small{display:block;color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase}.stat strong{font-size:23px;display:block;margin-top:3px;font-variant-numeric:tabular-nums}.gold{color:var(--gold)}.progress-head{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin:16px 0 8px}.track{height:12px;border-radius:99px;background:#0d0c11;border:1px solid #393241;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#8b5a85,#d5ae69);box-shadow:0 0 14px #c18b7c88;transition:width .25s}.muted{color:var(--muted)}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.level{font-size:13px;color:var(--gold)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label{display:block;font-size:12px;color:var(--muted);margin:0 0 6px}.field input,.field select{width:100%;background:#100f15;border:1px solid #484050;color:var(--text);padding:12px;border-radius:10px;font:inherit;outline:none}.field input:focus,.field select:focus{border-color:var(--gold)}button{border:1px solid #856b52;background:linear-gradient(135deg,#604657,#45334a);color:#fff;padding:12px 15px;border-radius:10px;font:600 14px inherit;cursor:pointer;width:100%;margin-top:12px}button:active{transform:translateY(1px)}button.secondary{background:#211e28;border-color:#514958;color:#ddd}button.danger{border-color:#74434d;background:#352029}.quest{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid #302b36}.quest:last-child{border:0}.quest .mark{color:var(--gold);font-size:18px}.quest strong{display:block;font-size:14px}.quest small{color:var(--muted)}.history{display:flex;flex-direction:column;gap:8px}.entry{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;background:#121118;border-radius:9px;font-size:13px}.positive{color:var(--green)}.negative{color:var(--red)}.empty{text-align:center;color:var(--muted);padding:16px 0;font-size:13px}.foot{text-align:center;color:#756e7c;font-size:11px;margin-top:22px}.notice{font-size:12px;color:var(--muted);margin-top:9px}
+@media(max-width:420px){main{padding:18px 12px 36px}.card{padding:15px}.stat strong{font-size:20px}}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><div><div class="eyebrow">CAMPAIGN • 2026—2027</div><h1>PROJECT: KYIV</h1><div class="sub">Путь к новой главе начинается здесь.</div></div><div class="sigil">⚔</div></header>
+<section class="card">
+ <div class="row"><div class="section-title">Текущий статус</div><div class="level" id="level">УРОВЕНЬ 1</div></div>
+ <div class="stats">
+  <div class="stat"><small>Казна</small><strong class="gold" id="treasury">0 zł</strong></div>
+  <div class="stat"><small>Опыт</small><strong id="xp">0 EXP</strong></div>
+ </div>
+ <div class="progress-head"><span>Главный квест: Киев</span><strong id="percent">0%</strong></div>
+ <div class="track"><div class="fill" id="bar"></div></div>
+ <div class="progress-head muted"><span id="saved">0 zł накоплено</span><span>15 000 zł</span></div>
+ <div class="notice">Цель кампании: накопить 15 000 zł. EXP начисляется за заработок; штраф за необязательные покупки — только если ты сам их отметил.</div>
+</section>
+<section class="card">
+ <div class="section-title">Записать смену</div>
+ <div class="grid"><div class="field"><label for="earned">Заработано за смену (zł)</label><input id="earned" type="number" min="0" step="0.01" placeholder="Например, 200"></div><div class="field"><label for="date">Дата</label><input id="date" type="date"></div></div>
+ <button id="addShift">Завершить смену · получить EXP</button>
+ <div class="notice">Каждый заработанный 1 zł = +1 EXP. Заработок добавляется в казну.</div>
+</section>
+<section class="card">
+ <div class="section-title">Расходы</div>
+ <div class="grid"><div class="field"><label for="spent">Сумма (zł)</label><input id="spent" type="number" min="0" step="0.01" placeholder="Например, 30"></div><div class="field"><label for="kind">Тип расхода</label><select id="kind"><option value="needed">Необходимый</option><option value="waste">Необязательная покупка</option></select></div></div>
+ <button class="secondary" id="addExpense">Записать расход</button>
+ <div class="notice">Любой расход уменьшает казну. Необязательный также уменьшает EXP на ту же сумму.</div>
+</section>
+<section class="card">
+ <div class="section-title">Квесты</div>
+ <div class="quest"><div class="mark">✦</div><div><strong>Ежедневный контракт</strong><small>Заработать 180 zł за смену — базовая цель.</small></div></div>
+ <div class="quest"><div class="mark">✧</div><div><strong>Усиленный контракт</strong><small>Заработать 220 zł за смену.</small></div></div>
+ <div class="quest"><div class="mark">◆</div><div><strong>Эпический контракт</strong><small>Заработать 260 zł за смену.</small></div></div>
+ <div class="notice">Отдых не отнимает EXP и не считается провалом квеста.</div>
+</section>
+<section class="card">
+ <div class="row"><div class="section-title">Журнал кампании</div><button class="secondary" id="export" style="width:auto;margin:0;padding:8px 11px">Экспорт</button></div>
+ <div class="history" id="history"><div class="empty">Пока записей нет. Первая смена ждёт.</div></div>
+ <button class="danger" id="reset">Сбросить кампанию</button>
+ <div class="notice">Сброс удалит локальную историю на этом устройстве. Экспортируй данные перед сбросом.</div>
+</section>
+<div class="foot">PROJECT: KYIV · ТВОЙ ПРОГРЕСС СОХРАНЯЕТСЯ НА ЭТОМ УСТРОЙСТВЕ</div>
+</main>
+<script>
+const KEY='project-kyiv-v1';
+const initial={xp:0,treasury:0,entries:[]};
+let state;
+try{state=JSON.parse(localStorage.getItem(KEY))||structuredClone(initial)}catch(e){state={...initial,entries:[]}}
+const $=id=>document.getElementById(id);
+const money=n=>`${Number(n||0).toLocaleString('ru-RU',{maximumFractionDigits:2})} zł`;
+const clean=n=>Math.round((Number(n)+Number.EPSILON)*100)/100;
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function addEntry(type,amount,desc,date){state.entries.unshift({type,amount:clean(amount),desc,date});}
+function render(){
+ $('treasury').textContent=money(state.treasury);$('xp').textContent=`${money(state.xp).replace(' zł','')} EXP`;
+ const pct=Math.min(100,Math.max(0,state.treasury/15000*100));$('percent').textContent=`${pct.toFixed(1)}%`;$('bar').style.width=pct+'%';$('saved').textContent=`${money(state.treasury)} накоплено`;
+ $('level').textContent=`УРОВЕНЬ ${Math.floor(state.xp/1000)+1}`;
+ const h=$('history');h.innerHTML='';
+ if(!state.entries.length){h.innerHTML='<div class="empty">Пока записей нет. Первая смена ждёт.</div>';return}
+ state.entries.slice(0,30).forEach(e=>{const d=document.createElement('div');d.className='entry';const left=document.createElement('span');left.textContent=`${e.desc} · ${e.date}`;const right=document.createElement('strong');right.className=e.amount>=0?'positive':'negative';right.textContent=(e.amount>=0?'+':'')+money(e.amount);d.append(left,right);h.append(d)});
+}
+$('date').value=new Date().toISOString().slice(0,10);
+$('addShift').onclick=()=>{const v=Number($('earned').value);if(!Number.isFinite(v)||v<=0){alert('Введи заработок больше нуля.');return}state.treasury=clean(state.treasury+v);state.xp=clean(state.xp+v);addEntry('income',v,'Смена', $('date').value);$('earned').value='';save()};
+$('addExpense').onclick=()=>{const v=Number($('spent').value);if(!Number.isFinite(v)||v<=0){alert('Введи сумму больше нуля.');return}if(v>state.treasury){if(!confirm('Расход больше текущей казны. Всё равно записать?'))return}const waste=$('kind').value==='waste';state.treasury=clean(state.treasury-v);if(waste)state.xp=clean(Math.max(0,state.xp-v));addEntry('expense',-v,waste?'Необязательная покупка':'Необходимый расход',new Date().toISOString().slice(0,10));$('spent').value='';save()};
+$('export').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='project-kyiv-save.json';a.click();URL.revokeObjectURL(a.href)};
+$('reset').onclick=()=>{if(confirm('Точно удалить весь прогресс PROJECT: KYIV? Это действие нельзя отменить.')){state={xp:0,treasury:0,entries:[]};save()}};
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+render();
+</script>
+</body></html>

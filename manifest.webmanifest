@@ -1,0 +1,17 @@
+{
+  "name": "PROJECT: KYIV",
+  "short_name": "PROJECT KYIV",
+  "description": "RPG-система накоплений",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#100f14",
+  "theme_color": "#111016",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
